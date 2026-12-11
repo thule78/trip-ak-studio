@@ -1,0 +1,217 @@
+{
+  "trip": {
+    "id": "t1",
+    "revision": 1,
+    "title": "Kyoto Temples and Tea",
+    "destinations": [
+      "Kyoto",
+      "Nara"
+    ],
+    "startDate": "2027-03-12",
+    "endDate": "2027-03-18",
+    "durationDays": 7,
+    "price": {
+      "amount": 4950,
+      "currency": "NZD",
+      "basis": "per person twin share"
+    },
+    "inclusions": [
+      "Six nights at Gion Hanami Ryokan",
+      "Daily breakfast",
+      "Private tea ceremony in Uji"
+    ],
+    "exclusions": [
+      "International flights",
+      "Travel insurance"
+    ],
+    "itinerary": [
+      {
+        "title": "Arrive in Kyoto",
+        "description": "Meet your guide at Kyoto Station and transfer to the ryokan."
+      },
+      {
+        "title": "Fushimi Inari",
+        "description": "Walk the torii gate trails of Fushimi Inari Taisha at dawn."
+      },
+      {
+        "title": "Nara day trip",
+        "description": "Visit Todai-ji and the deer park in Nara."
+      }
+    ],
+    "accommodation": "Gion Hanami Ryokan",
+    "groupSize": "Maximum 12 travellers",
+    "notes": "The tea ceremony lasts approx. 1.5 hours."
+  },
+  "clean": [
+    {
+      "text": "Seven unhurried days in Kyoto and Nara.",
+      "factIds": [
+        "t1.duration",
+        "t1.destinations#1",
+        "t1.destinations#2"
+      ]
+    },
+    {
+      "text": "We set off on 12 March 2027 and come home on 18 March 2027.",
+      "factIds": [
+        "t1.startDate",
+        "t1.endDate"
+      ]
+    },
+    {
+      "text": "From NZD 4,950 per person twin share.",
+      "factIds": [
+        "t1.price"
+      ]
+    },
+    {
+      "text": "You stay six nights at Gion Hanami Ryokan, with daily breakfast.",
+      "factIds": [
+        "t1.inclusions#1",
+        "t1.inclusions#2"
+      ]
+    },
+    {
+      "text": "A private tea ceremony in Uji lasts about 1.5 hours.",
+      "factIds": [
+        "t1.inclusions#3",
+        "t1.notes#1"
+      ]
+    },
+    {
+      "text": "International flights and travel insurance are not included.",
+      "factIds": [
+        "t1.exclusions#1",
+        "t1.exclusions#2"
+      ]
+    },
+    {
+      "text": "Walk the torii gate trails of Fushimi Inari Taisha at dawn.",
+      "factIds": [
+        "t1.day#2.description"
+      ]
+    },
+    {
+      "text": "We travel in a group of no more than 12.",
+      "factIds": [
+        "t1.groupSize"
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "type": "wrong-price",
+      "catchableBy": "deterministic",
+      "segment": {
+        "text": "From NZD 4,590 per person twin share.",
+        "factIds": [
+          "t1.price"
+        ]
+      },
+      "note": "digits transposed"
+    },
+    {
+      "type": "wrong-currency",
+      "catchableBy": "deterministic",
+      "segment": {
+        "text": "From USD 4,950 per person twin share.",
+        "factIds": [
+          "t1.price"
+        ]
+      },
+      "note": "NZD shown as USD"
+    },
+    {
+      "type": "wrong-date",
+      "catchableBy": "deterministic",
+      "segment": {
+        "text": "We set off on 21 March 2027.",
+        "factIds": [
+          "t1.startDate"
+        ]
+      },
+      "note": "start date moved"
+    },
+    {
+      "type": "wrong-duration",
+      "catchableBy": "deterministic",
+      "segment": {
+        "text": "Eight unhurried days in Kyoto and Nara.",
+        "factIds": [
+          "t1.duration",
+          "t1.destinations#1",
+          "t1.destinations#2"
+        ]
+      },
+      "note": "7 days shown as eight"
+    },
+    {
+      "type": "extra-inclusion",
+      "catchableBy": "semantic",
+      "segment": {
+        "text": "Dinner is included every night at the ryokan.",
+        "factIds": [
+          "t1.inclusions#1",
+          "t1.inclusions#2"
+        ]
+      },
+      "note": "only breakfast is included"
+    },
+    {
+      "type": "exclusion-as-inclusion",
+      "catchableBy": "semantic",
+      "segment": {
+        "text": "Travel insurance is included, so you can relax.",
+        "factIds": [
+          "t1.exclusions#2"
+        ]
+      },
+      "note": "listed as an exclusion"
+    },
+    {
+      "type": "invented-landmark",
+      "catchableBy": "deterministic",
+      "segment": {
+        "text": "End the day at the Golden Pavilion of Kinkaku-ji.",
+        "factIds": [
+          "t1.destinations#1"
+        ]
+      },
+      "note": "not in the itinerary"
+    },
+    {
+      "type": "invented-superlative",
+      "catchableBy": "semantic",
+      "segment": {
+        "text": "Gion Hanami Ryokan is the oldest ryokan in Kyoto.",
+        "factIds": [
+          "t1.accommodation",
+          "t1.destinations#1"
+        ]
+      },
+      "note": "superlative fact not in the sheet"
+    },
+    {
+      "type": "wrong-group-size",
+      "catchableBy": "deterministic",
+      "segment": {
+        "text": "We travel in a group of no more than 16.",
+        "factIds": [
+          "t1.groupSize"
+        ]
+      },
+      "note": "12 shown as 16"
+    },
+    {
+      "type": "borrowed-claim",
+      "catchableBy": "semantic",
+      "segment": {
+        "text": "Lift passes are included for the ski days.",
+        "factIds": [
+          "t1.inclusions#2"
+        ]
+      },
+      "note": "belongs to the Hokkaido trip"
+    }
+  ]
+}

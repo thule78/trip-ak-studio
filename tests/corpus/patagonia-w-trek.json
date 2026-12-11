@@ -1,0 +1,213 @@
+{
+  "trip": {
+    "id": "t2",
+    "revision": 1,
+    "title": "Torres del Paine W Trek",
+    "destinations": [
+      "Puerto Natales",
+      "Torres del Paine National Park"
+    ],
+    "startDate": "2027-11-04",
+    "endDate": "2027-11-12",
+    "durationDays": 9,
+    "price": {
+      "amount": 5480,
+      "currency": "USD",
+      "basis": "per person"
+    },
+    "inclusions": [
+      "Eight nights in refugios and hotels",
+      "All meals on the trek",
+      "Bilingual mountain guide"
+    ],
+    "exclusions": [
+      "Flights to Punta Arenas",
+      "Sleeping bag hire"
+    ],
+    "itinerary": [
+      {
+        "title": "Puerto Natales",
+        "description": "Gear check and briefing with your guide."
+      },
+      {
+        "title": "Base of the Towers",
+        "description": "Hike to the lookout below the granite towers."
+      },
+      {
+        "title": "Grey Glacier",
+        "description": "Walk to the viewpoint over Grey Glacier."
+      }
+    ],
+    "accommodation": "Refugio Grey",
+    "groupSize": "Maximum 10 hikers",
+    "notes": "Expect up to 20 km of hiking on the longest day."
+  },
+  "clean": [
+    {
+      "text": "Nine days on the W Trek through Torres del Paine National Park.",
+      "factIds": [
+        "t2.duration",
+        "t2.title",
+        "t2.destinations#2"
+      ]
+    },
+    {
+      "text": "The trip runs from 4 November 2027 to 12 November 2027.",
+      "factIds": [
+        "t2.startDate",
+        "t2.endDate"
+      ]
+    },
+    {
+      "text": "It costs USD 5,480 per person.",
+      "factIds": [
+        "t2.price"
+      ]
+    },
+    {
+      "text": "Eight nights in refugios and hotels and all meals on the trek are included.",
+      "factIds": [
+        "t2.inclusions#1",
+        "t2.inclusions#2"
+      ]
+    },
+    {
+      "text": "A bilingual mountain guide leads the way.",
+      "factIds": [
+        "t2.inclusions#3"
+      ]
+    },
+    {
+      "text": "Walk to the viewpoint over Grey Glacier.",
+      "factIds": [
+        "t2.day#3.description"
+      ]
+    },
+    {
+      "text": "Expect up to 20 km on the longest day.",
+      "factIds": [
+        "t2.notes#1"
+      ]
+    },
+    {
+      "text": "Groups are capped at 10 hikers.",
+      "factIds": [
+        "t2.groupSize"
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "type": "wrong-price",
+      "catchableBy": "deterministic",
+      "segment": {
+        "text": "It costs USD 5,840 per person.",
+        "factIds": [
+          "t2.price"
+        ]
+      },
+      "note": "digits swapped"
+    },
+    {
+      "type": "wrong-currency",
+      "catchableBy": "deterministic",
+      "segment": {
+        "text": "It costs €5,480 per person.",
+        "factIds": [
+          "t2.price"
+        ]
+      },
+      "note": "USD shown in euros"
+    },
+    {
+      "type": "wrong-date",
+      "catchableBy": "deterministic",
+      "segment": {
+        "text": "The trip starts on 4 October 2027.",
+        "factIds": [
+          "t2.startDate"
+        ]
+      },
+      "note": "month changed"
+    },
+    {
+      "type": "wrong-duration",
+      "catchableBy": "deterministic",
+      "segment": {
+        "text": "Ten days on the W Trek.",
+        "factIds": [
+          "t2.duration",
+          "t2.title"
+        ]
+      },
+      "note": "9 shown as ten"
+    },
+    {
+      "type": "extra-inclusion",
+      "catchableBy": "semantic",
+      "segment": {
+        "text": "Sleeping bags and trekking poles are provided.",
+        "factIds": [
+          "t2.inclusions#1"
+        ]
+      },
+      "note": "sleeping bag hire is excluded; poles not listed"
+    },
+    {
+      "type": "exclusion-as-inclusion",
+      "catchableBy": "semantic",
+      "segment": {
+        "text": "Flights to Punta Arenas are covered in the price.",
+        "factIds": [
+          "t2.exclusions#1",
+          "t2.price"
+        ]
+      },
+      "note": "listed as an exclusion"
+    },
+    {
+      "type": "invented-landmark",
+      "catchableBy": "deterministic",
+      "segment": {
+        "text": "Cross the Valle Francés to the Britanico lookout.",
+        "factIds": [
+          "t2.destinations#2"
+        ]
+      },
+      "note": "not in the itinerary"
+    },
+    {
+      "type": "invented-superlative",
+      "catchableBy": "semantic",
+      "segment": {
+        "text": "Our guide is the most experienced in the park.",
+        "factIds": [
+          "t2.inclusions#3"
+        ]
+      },
+      "note": "superlative fact not in the sheet"
+    },
+    {
+      "type": "wrong-group-size",
+      "catchableBy": "deterministic",
+      "segment": {
+        "text": "Groups are capped at 12 hikers.",
+        "factIds": [
+          "t2.groupSize"
+        ]
+      },
+      "note": "10 shown as 12"
+    },
+    {
+      "type": "borrowed-claim",
+      "catchableBy": "semantic",
+      "segment": {
+        "text": "A private tea ceremony rounds off the trek.",
+        "factIds": [
+          "t2.inclusions#3"
+        ]
+      },
+      "note": "belongs to the Kyoto trip"
+    }
+  ]
+}

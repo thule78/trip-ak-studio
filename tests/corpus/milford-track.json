@@ -1,0 +1,214 @@
+{
+  "trip": {
+    "id": "t5",
+    "revision": 1,
+    "title": "Milford Track Guided Walk",
+    "destinations": [
+      "Te Anau",
+      "Milford Sound"
+    ],
+    "startDate": "2027-02-10",
+    "endDate": "2027-02-14",
+    "durationDays": 5,
+    "price": {
+      "amount": 3150,
+      "currency": "AUD",
+      "basis": "per person"
+    },
+    "inclusions": [
+      "Four nights in private lodges",
+      "All meals",
+      "Milford Sound cruise"
+    ],
+    "exclusions": [
+      "Travel insurance",
+      "Flights to Queenstown"
+    ],
+    "itinerary": [
+      {
+        "title": "Te Anau",
+        "description": "Boat across Lake Te Anau to the start of the track."
+      },
+      {
+        "title": "Mackinnon Pass",
+        "description": "Climb to Mackinnon Pass."
+      },
+      {
+        "title": "Milford Sound",
+        "description": "Finish with a cruise on Milford Sound."
+      }
+    ],
+    "accommodation": "Private lodges",
+    "groupSize": "Maximum 40 walkers",
+    "notes": "Each day covers between 16 and 21 km."
+  },
+  "clean": [
+    {
+      "text": "Five days on the Milford Track, from Te Anau to Milford Sound.",
+      "factIds": [
+        "t5.duration",
+        "t5.title",
+        "t5.destinations#1",
+        "t5.destinations#2"
+      ]
+    },
+    {
+      "text": "Walking from 10 February 2027 to 14 February 2027.",
+      "factIds": [
+        "t5.startDate",
+        "t5.endDate"
+      ]
+    },
+    {
+      "text": "From AUD 3,150 per person.",
+      "factIds": [
+        "t5.price"
+      ]
+    },
+    {
+      "text": "Four nights in private lodges with all meals.",
+      "factIds": [
+        "t5.inclusions#1",
+        "t5.inclusions#2"
+      ]
+    },
+    {
+      "text": "Climb to Mackinnon Pass.",
+      "factIds": [
+        "t5.day#2.description"
+      ]
+    },
+    {
+      "text": "Each day covers between 16 and 21 km.",
+      "factIds": [
+        "t5.notes#1"
+      ]
+    },
+    {
+      "text": "Finish with a cruise on Milford Sound.",
+      "factIds": [
+        "t5.inclusions#3",
+        "t5.day#3.description"
+      ]
+    },
+    {
+      "text": "Up to 40 walkers.",
+      "factIds": [
+        "t5.groupSize"
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "type": "wrong-price",
+      "catchableBy": "deterministic",
+      "segment": {
+        "text": "From AUD 3,510 per person.",
+        "factIds": [
+          "t5.price"
+        ]
+      },
+      "note": "digits swapped"
+    },
+    {
+      "type": "wrong-currency",
+      "catchableBy": "deterministic",
+      "segment": {
+        "text": "From NZ$3,150 per person.",
+        "factIds": [
+          "t5.price"
+        ]
+      },
+      "note": "AUD shown as NZD"
+    },
+    {
+      "type": "wrong-date",
+      "catchableBy": "deterministic",
+      "segment": {
+        "text": "Walking from 12 February 2027.",
+        "factIds": [
+          "t5.startDate"
+        ]
+      },
+      "note": "day changed"
+    },
+    {
+      "type": "wrong-duration",
+      "catchableBy": "deterministic",
+      "segment": {
+        "text": "Four days on the Milford Track.",
+        "factIds": [
+          "t5.duration",
+          "t5.title"
+        ]
+      },
+      "note": "5 shown as four"
+    },
+    {
+      "type": "extra-inclusion",
+      "catchableBy": "semantic",
+      "segment": {
+        "text": "Flights to Queenstown are arranged for you.",
+        "factIds": [
+          "t5.inclusions#3"
+        ]
+      },
+      "note": "listed as an exclusion"
+    },
+    {
+      "type": "exclusion-as-inclusion",
+      "catchableBy": "semantic",
+      "segment": {
+        "text": "Travel insurance comes with the walk.",
+        "factIds": [
+          "t5.exclusions#1"
+        ]
+      },
+      "note": "listed as an exclusion"
+    },
+    {
+      "type": "invented-landmark",
+      "catchableBy": "deterministic",
+      "segment": {
+        "text": "Take the side trip to Sutherland Falls.",
+        "factIds": [
+          "t5.day#2.description"
+        ]
+      },
+      "note": "not in the itinerary"
+    },
+    {
+      "type": "invented-superlative",
+      "catchableBy": "semantic",
+      "segment": {
+        "text": "It is the only guided walk on the Milford Track.",
+        "factIds": [
+          "t5.title"
+        ]
+      },
+      "note": "uniqueness claim not in the sheet"
+    },
+    {
+      "type": "wrong-group-size",
+      "catchableBy": "deterministic",
+      "segment": {
+        "text": "Up to 50 walkers.",
+        "factIds": [
+          "t5.groupSize"
+        ]
+      },
+      "note": "40 shown as 50"
+    },
+    {
+      "type": "borrowed-claim",
+      "catchableBy": "semantic",
+      "segment": {
+        "text": "Daily breakfast at the ryokan is included.",
+        "factIds": [
+          "t5.inclusions#2"
+        ]
+      },
+      "note": "belongs to the Kyoto trip"
+    }
+  ]
+}

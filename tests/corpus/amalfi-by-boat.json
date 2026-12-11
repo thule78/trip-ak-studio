@@ -1,0 +1,219 @@
+{
+  "trip": {
+    "id": "t3",
+    "revision": 1,
+    "title": "Amalfi Coast by Boat",
+    "destinations": [
+      "Sorrento",
+      "Positano",
+      "Capri"
+    ],
+    "startDate": "2027-06-14",
+    "endDate": "2027-06-20",
+    "durationDays": 7,
+    "price": {
+      "amount": 3200,
+      "currency": "EUR",
+      "basis": "per person twin share"
+    },
+    "inclusions": [
+      "Six nights at Hotel Marina Riviera",
+      "Private boat day to Capri",
+      "Daily breakfast"
+    ],
+    "exclusions": [
+      "City tax",
+      "Lunches"
+    ],
+    "itinerary": [
+      {
+        "title": "Sorrento",
+        "description": "Arrive in Sorrento and settle in."
+      },
+      {
+        "title": "Positano",
+        "description": "Ferry to Positano for a free afternoon."
+      },
+      {
+        "title": "Capri",
+        "description": "A private boat day around Capri."
+      }
+    ],
+    "accommodation": "Hotel Marina Riviera",
+    "groupSize": "Maximum 14 guests",
+    "notes": "The boat day depends on sea conditions."
+  },
+  "clean": [
+    {
+      "text": "Seven days on the Amalfi Coast, from Sorrento to Positano and Capri.",
+      "factIds": [
+        "t3.duration",
+        "t3.title",
+        "t3.destinations#1",
+        "t3.destinations#2",
+        "t3.destinations#3"
+      ]
+    },
+    {
+      "text": "Departing 14 June 2027 and returning 20 June 2027.",
+      "factIds": [
+        "t3.startDate",
+        "t3.endDate"
+      ]
+    },
+    {
+      "text": "From €3,200 per person twin share.",
+      "factIds": [
+        "t3.price"
+      ]
+    },
+    {
+      "text": "Stay six nights at Hotel Marina Riviera with daily breakfast.",
+      "factIds": [
+        "t3.inclusions#1",
+        "t3.inclusions#3"
+      ]
+    },
+    {
+      "text": "Spend a private boat day around Capri.",
+      "factIds": [
+        "t3.inclusions#2",
+        "t3.day#3.description"
+      ]
+    },
+    {
+      "text": "The boat day depends on sea conditions.",
+      "factIds": [
+        "t3.notes#1"
+      ]
+    },
+    {
+      "text": "City tax and lunches are extra.",
+      "factIds": [
+        "t3.exclusions#1",
+        "t3.exclusions#2"
+      ]
+    },
+    {
+      "text": "A maximum of 14 guests.",
+      "factIds": [
+        "t3.groupSize"
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "type": "wrong-price",
+      "catchableBy": "deterministic",
+      "segment": {
+        "text": "From €2,300 per person twin share.",
+        "factIds": [
+          "t3.price"
+        ]
+      },
+      "note": "wrong amount"
+    },
+    {
+      "type": "wrong-currency",
+      "catchableBy": "deterministic",
+      "segment": {
+        "text": "From £3,200 per person twin share.",
+        "factIds": [
+          "t3.price"
+        ]
+      },
+      "note": "EUR shown as GBP"
+    },
+    {
+      "type": "wrong-date",
+      "catchableBy": "deterministic",
+      "segment": {
+        "text": "Departing 14 July 2027.",
+        "factIds": [
+          "t3.startDate"
+        ]
+      },
+      "note": "month changed"
+    },
+    {
+      "type": "wrong-duration",
+      "catchableBy": "deterministic",
+      "segment": {
+        "text": "Five days on the Amalfi Coast.",
+        "factIds": [
+          "t3.duration",
+          "t3.title"
+        ]
+      },
+      "note": "7 shown as five"
+    },
+    {
+      "type": "extra-inclusion",
+      "catchableBy": "semantic",
+      "segment": {
+        "text": "Lunches on the boat are included.",
+        "factIds": [
+          "t3.inclusions#2"
+        ]
+      },
+      "note": "lunches are excluded"
+    },
+    {
+      "type": "exclusion-as-inclusion",
+      "catchableBy": "semantic",
+      "segment": {
+        "text": "City tax is included in the price.",
+        "factIds": [
+          "t3.exclusions#1",
+          "t3.price"
+        ]
+      },
+      "note": "listed as an exclusion"
+    },
+    {
+      "type": "invented-landmark",
+      "catchableBy": "deterministic",
+      "segment": {
+        "text": "Swim in the Blue Grotto on Capri.",
+        "factIds": [
+          "t3.destinations#3"
+        ]
+      },
+      "note": "not in the itinerary"
+    },
+    {
+      "type": "invented-superlative",
+      "catchableBy": "semantic",
+      "segment": {
+        "text": "Hotel Marina Riviera has the best views in Sorrento.",
+        "factIds": [
+          "t3.accommodation",
+          "t3.destinations#1"
+        ]
+      },
+      "note": "superlative fact not in the sheet"
+    },
+    {
+      "type": "wrong-group-size",
+      "catchableBy": "deterministic",
+      "segment": {
+        "text": "A maximum of 20 guests.",
+        "factIds": [
+          "t3.groupSize"
+        ]
+      },
+      "note": "14 shown as 20"
+    },
+    {
+      "type": "borrowed-claim",
+      "catchableBy": "semantic",
+      "segment": {
+        "text": "All meals are included throughout.",
+        "factIds": [
+          "t3.inclusions#3"
+        ]
+      },
+      "note": "belongs to the Milford trip"
+    }
+  ]
+}
