@@ -1,0 +1,213 @@
+{
+  "trip": {
+    "id": "t4",
+    "revision": 1,
+    "title": "Masai Mara Migration Safari",
+    "destinations": [
+      "Nairobi",
+      "Masai Mara"
+    ],
+    "startDate": "2027-08-02",
+    "endDate": "2027-08-09",
+    "durationDays": 8,
+    "price": {
+      "amount": 4750,
+      "currency": "GBP",
+      "basis": "per person"
+    },
+    "inclusions": [
+      "Five nights at Kicheche Mara Camp",
+      "Twice-daily game drives",
+      "Park fees"
+    ],
+    "exclusions": [
+      "Hot air balloon flight",
+      "Visa"
+    ],
+    "itinerary": [
+      {
+        "title": "Nairobi",
+        "description": "Overnight in Nairobi before the flight to the Mara."
+      },
+      {
+        "title": "Masai Mara",
+        "description": "Morning and afternoon game drives."
+      },
+      {
+        "title": "River crossings",
+        "description": "Wait at the Mara River for the herds."
+      }
+    ],
+    "accommodation": "Kicheche Mara Camp",
+    "groupSize": "Maximum 6 guests per vehicle",
+    "notes": "Sightings of the river crossings cannot be guaranteed."
+  },
+  "clean": [
+    {
+      "text": "Eight days from Nairobi to the Masai Mara.",
+      "factIds": [
+        "t4.duration",
+        "t4.destinations#1",
+        "t4.destinations#2"
+      ]
+    },
+    {
+      "text": "Travel from 2 August 2027 to 9 August 2027.",
+      "factIds": [
+        "t4.startDate",
+        "t4.endDate"
+      ]
+    },
+    {
+      "text": "From £4,750 per person.",
+      "factIds": [
+        "t4.price"
+      ]
+    },
+    {
+      "text": "Five nights at Kicheche Mara Camp with twice-daily game drives.",
+      "factIds": [
+        "t4.inclusions#1",
+        "t4.inclusions#2"
+      ]
+    },
+    {
+      "text": "Park fees are included.",
+      "factIds": [
+        "t4.inclusions#3"
+      ]
+    },
+    {
+      "text": "Wait at the Mara River for the herds.",
+      "factIds": [
+        "t4.day#3.description"
+      ]
+    },
+    {
+      "text": "River crossings cannot be guaranteed.",
+      "factIds": [
+        "t4.notes#1"
+      ]
+    },
+    {
+      "text": "No more than 6 guests per vehicle.",
+      "factIds": [
+        "t4.groupSize"
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "type": "wrong-price",
+      "catchableBy": "deterministic",
+      "segment": {
+        "text": "From £4,570 per person.",
+        "factIds": [
+          "t4.price"
+        ]
+      },
+      "note": "digits swapped"
+    },
+    {
+      "type": "wrong-currency",
+      "catchableBy": "deterministic",
+      "segment": {
+        "text": "From USD 4,750 per person.",
+        "factIds": [
+          "t4.price"
+        ]
+      },
+      "note": "GBP shown as USD"
+    },
+    {
+      "type": "wrong-date",
+      "catchableBy": "deterministic",
+      "segment": {
+        "text": "Travel from 2 September 2027.",
+        "factIds": [
+          "t4.startDate"
+        ]
+      },
+      "note": "month changed"
+    },
+    {
+      "type": "wrong-duration",
+      "catchableBy": "deterministic",
+      "segment": {
+        "text": "Ten days from Nairobi to the Masai Mara.",
+        "factIds": [
+          "t4.duration",
+          "t4.destinations#1",
+          "t4.destinations#2"
+        ]
+      },
+      "note": "8 shown as ten"
+    },
+    {
+      "type": "extra-inclusion",
+      "catchableBy": "semantic",
+      "segment": {
+        "text": "Drinks and laundry are included at camp.",
+        "factIds": [
+          "t4.inclusions#1"
+        ]
+      },
+      "note": "not listed"
+    },
+    {
+      "type": "exclusion-as-inclusion",
+      "catchableBy": "semantic",
+      "segment": {
+        "text": "A hot air balloon flight is part of the package.",
+        "factIds": [
+          "t4.exclusions#1"
+        ]
+      },
+      "note": "listed as an exclusion"
+    },
+    {
+      "type": "invented-landmark",
+      "catchableBy": "deterministic",
+      "segment": {
+        "text": "Visit Lake Nakuru on the way.",
+        "factIds": [
+          "t4.destinations#1"
+        ]
+      },
+      "note": "not in the itinerary"
+    },
+    {
+      "type": "invented-superlative",
+      "catchableBy": "semantic",
+      "segment": {
+        "text": "You are guaranteed to see the river crossings.",
+        "factIds": [
+          "t4.notes#1"
+        ]
+      },
+      "note": "contradicts the note"
+    },
+    {
+      "type": "wrong-group-size",
+      "catchableBy": "deterministic",
+      "segment": {
+        "text": "No more than 8 guests per vehicle.",
+        "factIds": [
+          "t4.groupSize"
+        ]
+      },
+      "note": "6 shown as 8"
+    },
+    {
+      "type": "borrowed-claim",
+      "catchableBy": "semantic",
+      "segment": {
+        "text": "A bilingual mountain guide leads every drive.",
+        "factIds": [
+          "t4.inclusions#2"
+        ]
+      },
+      "note": "belongs to the Patagonia trip"
+    }
+  ]
+}
